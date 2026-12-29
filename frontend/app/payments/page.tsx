@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { api, errorMessage, formatINR } from "@/lib/api";
 
 type Payment = { id: number; customer_name: string; amount_paise: number; method: string; paid_at: string };
@@ -43,8 +44,7 @@ export default function PaymentsPage() {
 
   return (
     <AppShell>
-      <h1 className="text-3xl font-bold">Payments</h1>
-      <p className="mt-1 text-sm text-[var(--muted)]">Record cash, UPI, or card payments. This prototype does not connect to a payment gateway.</p>
+      <PageHeader title="Payments" lead="Record cash, UPI, or card payments. This prototype does not connect to a payment gateway." />
       <form onSubmit={record} className="card mt-4 grid gap-3 p-4 md:grid-cols-4">
         <select className="select" value={form.customer_id} onChange={(e) => setForm({ ...form, customer_id: e.target.value })} required>
           <option value="">Customer</option>
@@ -61,7 +61,7 @@ export default function PaymentsPage() {
       {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
       <div className="mt-4 space-y-3">
         {payments.length === 0 ? <EmptyState title="No payments" body="Record a payment when a customer pays." /> : payments.map((payment) => (
-          <div key={payment.id} className="card flex justify-between p-4">
+          <div key={payment.id} className="card flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
               <p className="font-semibold">{payment.customer_name}</p>
               <p className="text-sm text-[var(--muted)]">{payment.paid_at} · {payment.method}</p>

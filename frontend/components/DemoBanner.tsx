@@ -20,7 +20,7 @@ export function DemoBanner() {
   }, [lang]);
 
   return (
-    <div className={`rounded-xl px-4 py-3 text-sm ${live ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-950"}`}>
+    <div className={`rounded-2xl border px-4 py-3 text-sm ${live ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-amber-200 bg-amber-50 text-amber-950"}`}>
       {label}
     </div>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { api, errorMessage } from "@/lib/api";
 
 type Reminder = { id: number; reminder_type: string; title: string; message: string; status: string; due_at: string };
@@ -26,8 +27,7 @@ export default function RemindersPage() {
 
   return (
     <AppShell>
-      <h1 className="text-3xl font-bold">Reminders</h1>
-      <p className="mt-1 text-sm text-[var(--muted)]">In-app reminders only. SMS or WhatsApp messages are not sent.</p>
+      <PageHeader title="Reminders" lead="In-app reminders only. SMS or WhatsApp messages are not sent." />
       {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
       <div className="mt-4 space-y-3">
         {reminders.length === 0 ? <EmptyState title="No reminders" body="Reminders appear for deliveries, pending orders, low stock, and outstanding payments." /> : reminders.map((reminder) => (
@@ -38,7 +38,7 @@ export default function RemindersPage() {
                 <p className="text-sm text-[var(--muted)]">{reminder.reminder_type} · {reminder.status} · {reminder.due_at}</p>
                 <p className="mt-2 text-sm">{reminder.message}</p>
               </div>
-              {reminder.status === "open" ? <button className="btn btn-secondary" onClick={() => markDone(reminder.id)}>Mark done</button> : null}
+              {reminder.status === "open" ? <button className="btn btn-secondary" onClick={() => markDone(reminder.id)}>Mark done</button> : <span className="badge">Done</span>}
             </div>
           </div>
         ))}
