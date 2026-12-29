@@ -3,6 +3,7 @@
 import { FormEvent, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { DemoBanner } from "@/components/DemoBanner";
+import { PageHeader } from "@/components/PageHeader";
 import { api, errorMessage } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -139,30 +140,29 @@ export default function AssistantPage() {
 
   return (
     <AppShell>
-      <h1 className="text-3xl font-bold">Shop assistant</h1>
-      <p className="mt-1 text-sm text-[var(--muted)]">Speak or type a shop instruction. Important actions wait for your confirmation.</p>
+      <PageHeader title="Shop assistant" lead="Speak or type a shop instruction. Important actions wait for your confirmation." />
       <div className="mt-4"><DemoBanner /></div>
       <div className="mt-4 flex flex-wrap gap-2">
         {samples.map((sample) => (
           <button key={sample} className="btn btn-secondary text-sm" onClick={() => sendMessage(sample)}>{sample}</button>
         ))}
       </div>
-      <div className="card mt-4 min-h-[280px] p-4">
+      <div className="card mt-4 min-h-[280px] p-4 md:p-5">
         {messages.length === 0 ? <p className="text-sm text-[var(--muted)]">No conversation yet. Try a sample instruction.</p> : null}
         <div className="space-y-3">
           {messages.map((message, index) => (
-            <div key={index} className={`max-w-3xl rounded-2xl px-4 py-3 text-sm ${message.role === "user" ? "ml-auto bg-[#e7f3f2]" : "bg-[#f3efe8]"}`}>
+            <div key={index} className={`max-w-3xl rounded-2xl px-4 py-3 text-sm leading-relaxed ${message.role === "user" ? "ml-auto bg-[#e8eef6]" : "bg-[#f6efe3]"}`}>
               {message.content}
             </div>
           ))}
         </div>
       </div>
       {latest ? (
-        <div className="card mt-4 p-4">
+        <div className="card mt-4 p-4 md:p-5">
           <p className="text-sm font-semibold">Structured extraction · {latest.provider_label}</p>
-          <pre className="mt-2 overflow-auto rounded-xl bg-[#1f2933] p-3 text-xs text-white">{JSON.stringify(latest.extraction, null, 2)}</pre>
+          <pre className="mt-2 overflow-auto rounded-2xl bg-[#122033] p-3 text-xs text-white">{JSON.stringify(latest.extraction, null, 2)}</pre>
           {latest.requires_confirmation ? (
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <button className="btn btn-primary" onClick={confirmAction} disabled={loading}>Confirm and save</button>
               <button className="btn btn-secondary" onClick={() => setLatest(null)}>Reject</button>
             </div>
@@ -170,7 +170,7 @@ export default function AssistantPage() {
         </div>
       ) : null}
       {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
-      <form onSubmit={onSubmit} className="mt-4 grid gap-3">
+      <form onSubmit={onSubmit} className="card mt-4 grid gap-3 p-4">
         <textarea className="textarea min-h-24" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a shop instruction in English, Hindi, or mixed language" />
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary" disabled={loading}>{loading ? "Working..." : "Send"}</button>

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { api, errorMessage } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -42,7 +43,7 @@ export default function SettingsPage() {
 
   return (
     <AppShell>
-      <h1 className="text-3xl font-bold">Settings</h1>
+      <PageHeader title="Settings" lead="Update the shop name, language, and alerts." />
       {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
       {!settings ? <p className="mt-4">Loading settings...</p> : (
         <form onSubmit={save} className="card mt-4 max-w-xl space-y-4 p-5">

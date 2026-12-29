@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { api, errorMessage, formatINR } from "@/lib/api";
 
 type Order = { id: number; order_number: string; customer_name: string; status: string; payment_status: string; total_paise: number; delivery_date: string | null };
@@ -59,7 +60,7 @@ export default function OrdersPage() {
 
   return (
     <AppShell>
-      <h1 className="text-3xl font-bold">Orders</h1>
+      <PageHeader title="Orders" lead="Filter, create, and open shop orders." />
       <div className="mt-4 flex flex-wrap gap-3">
         <select className="select w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">All statuses</option>
@@ -81,17 +82,17 @@ export default function OrdersPage() {
           <option value="">Product</option>
           {products.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}
         </select>
-        <input className="input" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
-        <input className="input" type="date" value={form.delivery_date} onChange={(e) => setForm({ ...form, delivery_date: e.target.value })} />
+        <input className="input" aria-label="Quantity" placeholder="Quantity" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
+        <input className="input" aria-label="Delivery date" type="date" value={form.delivery_date} onChange={(e) => setForm({ ...form, delivery_date: e.target.value })} />
         <button className="btn btn-primary">Create order</button>
       </form>
       {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
       <div className="mt-4 space-y-3">
         {orders.length === 0 ? <EmptyState title="No orders" body="Create an order here or speak it to the assistant." /> : orders.map((order) => (
-          <Link key={order.id} href={`/orders/${order.id}`} className="card flex flex-wrap items-center justify-between gap-3 p-4">
+          <Link key={order.id} href={`/orders/${order.id}`} className="card flex flex-wrap items-center justify-between gap-3 p-4 transition hover:-translate-y-0.5">
             <div>
               <p className="font-semibold">{order.order_number} · {order.customer_name}</p>
-              <p className="text-sm text-[var(--muted)]">{order.status} · {order.payment_status} · delivery {order.delivery_date || "not set"}</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">{order.status.replaceAll("_", " ")} · {order.payment_status.replaceAll("_", " ")} · delivery {order.delivery_date || "not set"}</p>
             </div>
             <p className="font-semibold">{formatINR(order.total_paise)}</p>
           </Link>

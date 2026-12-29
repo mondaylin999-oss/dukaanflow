@@ -40,14 +40,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [loading, user, router]);
 
   if (loading || !user) {
-    return <div className="p-8 text-sm text-[var(--muted)]">Loading shop workspace...</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center p-8">
+        <div className="card px-6 py-5 text-sm text-[var(--muted)]">Loading shop workspace...</div>
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
-      <aside className="border-b border-[var(--line)] bg-[#fffdf9] lg:border-b-0 lg:border-r">
-        <div className="flex items-center justify-between px-5 py-4">
-          <Link href="/dashboard" className="text-lg font-bold text-[var(--brand)]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+      <aside className="bg-[var(--sidebar)] text-white lg:min-h-screen">
+        <div className="flex items-center justify-between gap-3 px-5 py-5">
+          <Link href="/dashboard" className="display text-xl font-semibold tracking-tight">
             DukaanFlow
           </Link>
           <select
@@ -60,7 +64,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <option value="hi">हिन्दी</option>
           </select>
         </div>
-        <p className="px-5 pb-3 text-xs text-[var(--muted)]">{user.business_name}</p>
+        <div className="mx-5 mb-4 rounded-2xl bg-white/8 px-3 py-3">
+          <p className="text-xs uppercase tracking-[0.16em] text-[var(--sidebar-muted)]">Shop</p>
+          <p className="mt-1 text-sm font-semibold">{user.business_name}</p>
+        </div>
         <nav className="flex gap-2 overflow-x-auto px-3 pb-3 lg:flex-col">
           {links.map((link) => {
             const Icon = link.icon;
@@ -69,8 +76,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
-                  active ? "bg-[#e7f3f2] text-[var(--brand-dark)]" : "text-[var(--muted)] hover:bg-[#f3efe8]"
+                className={`flex shrink-0 items-center gap-2 rounded-2xl px-3 py-2.5 text-sm font-medium ${
+                  active ? "bg-[var(--accent)] text-white" : "text-[var(--sidebar-muted)] hover:bg-white/8 hover:text-white"
                 }`}
               >
                 <Icon size={16} />
@@ -80,7 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <button
-          className="mx-3 mb-4 hidden items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--muted)] lg:flex"
+          className="mx-3 mb-5 mt-2 flex items-center gap-2 rounded-2xl px-3 py-2 text-sm text-[var(--sidebar-muted)] hover:bg-white/8 hover:text-white"
           onClick={() => {
             logout();
             router.push("/login");
@@ -90,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {t(lang, "logout")}
         </button>
       </aside>
-      <main className="p-4 md:p-8">{children}</main>
+      <main className="p-4 pb-20 md:p-8">{children}</main>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { AuthFrame } from "@/components/AuthFrame";
 import { useAuth } from "@/hooks/useAuth";
 import { errorMessage } from "@/lib/api";
 
@@ -28,9 +29,10 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md items-center px-4">
-      <form onSubmit={onSubmit} className="card w-full p-6">
-        <h1 className="text-2xl font-bold">Create your shop account</h1>
+    <AuthFrame>
+      <form onSubmit={onSubmit} className="card w-full p-6 md:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">New shop</p>
+        <h1 className="page-title mt-2">Create your shop account</h1>
         {(["full_name", "business_name", "email", "password"] as const).map((field) => (
           <div key={field} className="mt-4">
             <label className="block text-sm font-medium capitalize">{field.replace("_", " ")}</label>
@@ -45,11 +47,11 @@ export default function RegisterPage() {
           </div>
         ))}
         {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
-        <button className="btn btn-primary mt-5 w-full" disabled={loading}>{loading ? "Creating..." : "Create account"}</button>
+        <button className="btn btn-primary mt-6 w-full" disabled={loading}>{loading ? "Creating..." : "Create account"}</button>
         <p className="mt-4 text-sm text-[var(--muted)]">
           Already registered? <Link href="/login" className="font-semibold text-[var(--brand)]">Log in</Link>
         </p>
       </form>
-    </div>
+    </AuthFrame>
   );
 }

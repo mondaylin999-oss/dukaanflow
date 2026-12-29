@@ -231,4 +231,13 @@ Known limits of the static demo: the first load downloads about 25 MB of runtime
 
 The export uses the base path /dukaanflow, which matches https://mondaylin999-oss.github.io/dukaanflow/. Set Pages to deploy from the main branch and the /docs folder.
 
+To rebuild the static demo after frontend UI changes:
+
+```bash
+cd frontend
+npm run export:pages
+cd ..
+node scripts/assemble-github-pages.mjs
+```
+
 The Next.js and FastAPI source at the repository root is unchanged and still runs locally as described above.
