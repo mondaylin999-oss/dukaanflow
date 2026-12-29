@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import { AuthProvider } from "@/hooks/useAuth";
+import "./globals.css";
+
+const sans = Noto_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const hindi = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: ["400", "600", "700"], variable: "--font-hindi" });
+
+export const metadata: Metadata = {
+  title: "DukaanFlow",
+  description: "Your Business Speaks. AI Gets the Work Done.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className={`${sans.variable} ${hindi.variable} antialiased`}>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
+    </html>
+  );
+}
