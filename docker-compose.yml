@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dukaanflow-db
+    environment:
+      POSTGRES_USER: dukaanflow
+      POSTGRES_PASSWORD: dukaanflow
+      POSTGRES_DB: dukaanflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - dukaanflow_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dukaanflow -d dukaanflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: dukaanflow-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://dukaanflow:dukaanflow@db:5432/dukaanflow
+      FRONTEND_URL: http://localhost:3000
+      CORS_ORIGINS: http://localhost:3000
+      SEED_DEMO_DATA: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: dukaanflow-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  dukaanflow_pg:
